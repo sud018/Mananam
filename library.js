@@ -93,6 +93,46 @@ window.MANANAM_LIBRARY = [
     ready: true
   },
   {
+    id: "lalita-sahasranamam",
+    category: "mantra",
+    title: "శ్రీ లలితా సహస్రనామ స్తోత్రం",
+    titleEn: "Sri Lalita Sahasranama Stotram",
+    subtitle: "ధ్యానం, 183 శ్లోకాలు – ప్రతి నామానికి తెలుగు అర్థం",
+    subtitleEn: "Dhyanam and 183 shlokas – Telugu meaning for every name",
+    icon: "శ్రీ",
+    ready: true
+  },
+  {
+    id: "hanuman-chalisa",
+    category: "mantra",
+    title: "శ్రీ హనుమాన్ చాలీసా",
+    titleEn: "Sri Hanuman Chalisa",
+    subtitle: "తులసీదాసు విరచితం – 40 చౌపాయీలు, తెలుగు అర్థంతో",
+    subtitleEn: "By Tulasidas – 40 chaupais with Telugu meaning",
+    icon: "హ",
+    ready: true
+  },
+  {
+    id: "kalabhairava-ashtakam",
+    category: "mantra",
+    title: "శ్రీ కాలభైరవాష్టకం",
+    titleEn: "Sri Kalabhairava Ashtakam",
+    subtitle: "ఆది శంకరాచార్య విరచితం – 8 శ్లోకాలు, తెలుగు అర్థంతో",
+    subtitleEn: "By Adi Shankaracharya – 8 verses with Telugu meaning",
+    icon: "భై",
+    ready: true
+  },
+  {
+    id: "chandrasekhara-ashtakam",
+    category: "mantra",
+    title: "శ్రీ చంద్రశేఖరాష్టకం",
+    titleEn: "Sri Chandrasekhara Ashtakam",
+    subtitle: "మార్కండేయ కృతం – 8 శ్లోకాలు, తెలుగు అర్థంతో",
+    subtitleEn: "By Sage Markandeya – 8 verses with Telugu meaning",
+    icon: "చం",
+    ready: true
+  },
+  {
     id: "nayanmars",
     category: "katha",
     title: "63 నాయనార్ల కథలు",
