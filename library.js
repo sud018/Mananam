@@ -53,6 +53,46 @@ window.MANANAM_LIBRARY = [
     ready: true
   },
   {
+    id: "purusha-suktam",
+    category: "mantra",
+    title: "పురుష సూక్తం",
+    titleEn: "Purusha Suktam",
+    subtitle: "స్వరాలతో – 18 మంత్రాలు, ఉత్తర నారాయణం, తెలుగు అర్థంతో",
+    subtitleEn: "With svaras – 18 mantras and Uttara Narayanam, with Telugu meaning",
+    icon: "ॐ",
+    ready: true
+  },
+  {
+    id: "sri-suktam",
+    category: "mantra",
+    title: "శ్రీ సూక్తం",
+    titleEn: "Sri Suktam",
+    subtitle: "స్వరాలతో – 15 మంత్రాలు, లక్ష్మీ గాయత్రి, తెలుగు అర్థంతో",
+    subtitleEn: "With svaras – 15 mantras and Lakshmi Gayatri, with Telugu meaning",
+    icon: "శ్రీ",
+    ready: true
+  },
+  {
+    id: "durga-ashtottaram",
+    category: "mantra",
+    title: "శ్రీ దుర్గా అష్టోత్తర శతనామావళి",
+    titleEn: "Sri Durga Ashtottara Shatanamavali",
+    subtitle: "దుర్గాదేవి 108 నామాలు – ఒకే పేజీలో, తెలుగు అర్థంతో",
+    subtitleEn: "108 names of Durga – on one page, with Telugu meaning",
+    icon: "దు",
+    ready: true
+  },
+  {
+    id: "lakshmi-ashtottaram",
+    category: "mantra",
+    title: "శ్రీ లక్ష్మీ అష్టోత్తర శతనామావళి",
+    titleEn: "Sri Lakshmi Ashtottara Shatanamavali",
+    subtitle: "లక్ష్మీదేవి 108 నామాలు – ఒకే పేజీలో, తెలుగు అర్థంతో",
+    subtitleEn: "108 names of Lakshmi – on one page, with Telugu meaning",
+    icon: "ల",
+    ready: true
+  },
+  {
     id: "nayanmars",
     category: "katha",
     title: "63 నాయనార్ల కథలు",
