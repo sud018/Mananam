@@ -68,6 +68,19 @@ body.dark .resume{background:#2a2e5c}
 .cat-row .cnt{font:600 .85rem var(--sans);background:var(--ash-2);border:1px solid var(--rule);border-radius:999px;padding:2px 10px;color:var(--kumkum)}
 .cat-row .chev{font-size:1.6rem;color:var(--muted);margin-left:2px}
 .cat-row{padding:20px 4px}
+.god-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:8px 0 18px}
+@media (min-width:640px){.god-grid{grid-template-columns:repeat(3,1fr)}}
+.god-tile{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:var(--ash-2);border:1px solid var(--rule);border-radius:16px;overflow:hidden;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:transform .12s}
+.god-tile:active{transform:scale(.97)}
+.god-tile .pic{aspect-ratio:1/1;width:100%;display:block;background:#222;position:relative}
+.god-tile .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.god-tile .gname{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.god-tile .gname b{font-size:1.08rem;color:var(--ink)}
+.god-tile .gname small{color:var(--muted);font:500 .78rem var(--sans);line-height:1.3}
+.god-tile .gcnt{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;font:600 .78rem var(--sans);border-radius:999px;padding:2px 9px}
+.god-head{display:flex;align-items:center;gap:14px;margin:4px 0 6px}
+.god-head img{width:84px;height:84px;border-radius:14px;object-fit:cover;border:1px solid var(--rule)}
+.god-head h2{margin:0}
 .cats{display:flex;gap:8px;margin:4px 0 10px;padding:4px;background:var(--ash-2);border:1px solid var(--rule);border-radius:16px}
 .cats button{flex:1;padding:11px 6px;white-space:nowrap;border-radius:12px;font:600 .98rem var(--sans);color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
 .cats button.on{background:var(--indigo);color:#f3efe6;box-shadow:0 2px 8px rgba(30,35,71,.25)}
@@ -290,6 +303,7 @@ body.dark .done{background:#2a2e5c}
 (function(){
 "use strict";
 var LIB = window.MANANAM_LIBRARY || [], OWNER = window.MANANAM_OWNER || null, CATS = window.MANANAM_CATEGORIES || [];
+var GODS = window.MANANAM_DEITIES || [];
 window.MANANAM_TEXTS = window.MANANAM_TEXTS || {};
 window.MANANAM_ART = window.MANANAM_ART || {};
 var $ = function(id){ return document.getElementById(id); };
@@ -361,7 +375,7 @@ function unitLabel(p){ return (p && tx(p,'unitLabel')) || tx(T,'unitLabel') || t
 function unitWord(p){ return (!p || single(p)) ? t('part') : unitLabel(p); }
 function unitTitle(p,u){ return single(p) ? tx(p,'name') : tx(p,'name')+', '+unitLabel(p)+' '+u.n; }
 function artFor(p,u){ return ART[p.id+'-'+u.n] || null; }
-var VERSION = 'v22';
+var VERSION = 'v23';
 function footer(){ return OWNER ? '<p class="foot">© '+OWNER.year+' '+esc(en() ? OWNER.en : OWNER.te)+' – '+t('copy')+' · '+VERSION+'</p>' : ''; }
 
 function show(which){
@@ -411,6 +425,9 @@ var LAMP = '<svg class="lamp" viewBox="0 0 30 30" aria-hidden="true"><path d="M1
 
 /* ---------- library ---------- */
 var CURCAT = null;   // null = home (list of sections); otherwise the open section
+var CURGOD = null;   // open god folder inside the section (null = folder grid)
+function godsOf(catId){ return GODS.filter(function(g){ return (g.category || 'mantra') === catId && LIB.some(function(e){ return e.deity === g.id; }); }); }
+function godImg(g, cls){ return '<img'+(cls?' class="'+cls+'"':'')+' alt="" src="'+esc(g.photo || g.img)+'" data-fb="'+esc(g.img)+'" onerror="if(this.dataset.fb&&this.src.indexOf(this.dataset.fb)<0){this.src=this.dataset.fb}">'; }
 function catOf(e){ return e.category || (CATS[0] && CATS[0].id); }
 function renderLibrary(){
   stopSpeech();
@@ -423,8 +440,15 @@ function renderLibrary(){
     var le = LAST && libEntry(LAST.text);
     if(le && le.ready) h += '<button class="resume" id="resume">'+LAMP+'<span><b>'+t('cont')+'</b><small>'+esc(tx(le,'title'))+' – '+t('fromLeft')+'</small></span></button>';
   } else {
-    $('title').textContent = tx(cat,'title'); document.title = tx(cat,'title');
-    h += '<div class="hero"><div class="om" aria-hidden="true">'+esc(cat.icon || 'ॐ')+'</div><h2>'+esc(tx(cat,'title'))+'</h2>'+(tx(cat,'subtitle') ? '<p>'+esc(tx(cat,'subtitle'))+'</p>' : '')+'</div><div class="divider" aria-hidden="true"></div>';
+    var gods = godsOf(cat.id), god = CURGOD ? gods.filter(function(g){ return g.id === CURGOD; })[0] : null;
+    if(CURGOD && !god) CURGOD = null;
+    if(god){
+      $('title').textContent = tx(god,'title'); document.title = tx(god,'title');
+      h += '<div class="god-head">'+godImg(god)+'<div><h2>'+esc(tx(god,'title'))+'</h2><p class="foot" style="margin:2px 0 0;text-align:left">'+esc(tx(cat,'title'))+'</p></div></div><div class="divider" aria-hidden="true"></div>';
+    } else {
+      $('title').textContent = tx(cat,'title'); document.title = tx(cat,'title');
+      h += '<div class="hero"><div class="om" aria-hidden="true">'+esc(cat.icon || 'ॐ')+'</div><h2>'+esc(tx(cat,'title'))+'</h2>'+(tx(cat,'subtitle') ? '<p>'+esc(tx(cat,'subtitle'))+'</p>' : '')+'</div><div class="divider" aria-hidden="true"></div>';
+    }
   }
   if(useCats && !cat){   // home: one card per section
     CATS.forEach(function(c){
@@ -435,8 +459,19 @@ function renderLibrary(){
            '<span style="flex:1"><b>'+esc(tx(c,'title'))+'</b><small>'+esc(tx(c,'subtitle') || names)+'</small></span>'+
            (ready.length ? '<span class="cnt">'+ready.length+'</span>' : '<span class="soon">'+t('soon')+'</span>')+'<span class="chev" aria-hidden="true">›</span></button>';
     });
+  } else if(cat && godsOf(cat.id).length && !CURGOD){   // section: one picture folder per god
+    var gl = godsOf(cat.id);
+    h += '<div class="god-grid">';
+    gl.forEach(function(g){
+      var n = LIB.filter(function(e){ return e.deity === g.id && e.ready; }).length;
+      h += '<button class="god-tile" data-god="'+esc(g.id)+'"><span class="pic">'+godImg(g)+'<span class="gcnt">'+n+'</span></span><span class="gname"><b>'+esc(tx(g,'title'))+'</b><small>'+esc(tx(g,'subtitle') || '')+'</small></span></button>';
+    });
+    h += '</div>';
+    LIB.filter(function(e){ return catOf(e) === cat.id && !e.deity; }).forEach(function(e){
+      h += '<button class="text-row" data-id="'+esc(e.id)+'"'+(e.ready?'':' disabled')+'><span class="sig" aria-hidden="true">'+esc(e.icon || 'ॐ')+'</span><span style="flex:1"><b>'+esc(tx(e,'title'))+'</b><small>'+esc(tx(e,'subtitle') || '')+'</small></span>'+(e.ready ? '' : '<span class="soon">'+t('soon')+'</span>')+'</button>';
+    });
   } else {
-    var shown = LIB.filter(function(e){ return !useCats || catOf(e) === cat.id; });
+    var shown = LIB.filter(function(e){ return (!useCats || catOf(e) === cat.id) && (!CURGOD || e.deity === CURGOD); });
     if(!shown.length) h += '<p class="foot" style="margin:24px 0">'+t('soon')+'</p>';
     shown.forEach(function(e){
       h += '<button class="text-row" data-id="'+esc(e.id)+'"'+(e.ready?'':' disabled')+'>'+
@@ -448,9 +483,10 @@ function renderLibrary(){
   $('library').innerHTML = h + footer();
   show('library');
   $('btnBack').classList.toggle('ghost', !cat);
-  Array.prototype.forEach.call($('library').querySelectorAll('[data-cat]'), function(b){ b.onclick = function(){ CURCAT = b.getAttribute('data-cat'); renderLibrary(); }; });
+  Array.prototype.forEach.call($('library').querySelectorAll('[data-cat]'), function(b){ b.onclick = function(){ CURCAT = b.getAttribute('data-cat'); CURGOD = null; renderLibrary(); }; });
+  Array.prototype.forEach.call($('library').querySelectorAll('[data-god]'), function(b){ b.onclick = function(){ CURGOD = b.getAttribute('data-god'); renderLibrary(); window.scrollTo(0,0); }; });
   Array.prototype.forEach.call($('library').querySelectorAll('.text-row[data-id]:not([disabled])'), function(b){ b.onclick = function(){ openText(b.getAttribute('data-id')); }; });
-  var r = $('resume'); if(r) r.onclick = function(){ var e = libEntry(LAST.text); if(e) CURCAT = catOf(e); openText(LAST.text, function(){ openUnit(LAST.part, LAST.unit, LAST.idx); }); };
+  var r = $('resume'); if(r) r.onclick = function(){ var e = libEntry(LAST.text); if(e){ CURCAT = catOf(e); CURGOD = e.deity || null; } openText(LAST.text, function(){ openUnit(LAST.part, LAST.unit, LAST.idx); }); };
 }
 
 /* ---------- contents ---------- */
@@ -1146,7 +1182,7 @@ function openSettings(){
 }
 
 /* ---------- wiring ---------- */
-$('btnBack').onclick = function(){ if(screen === 'reader' || (screen === 'full' && !T.listMode)) renderContents(); else if(screen === 'library'){ if(CURCAT){ CURCAT = null; renderLibrary(); } } else renderLibrary(); };
+$('btnBack').onclick = function(){ if(screen === 'reader' || (screen === 'full' && !T.listMode)) renderContents(); else if(screen === 'library'){ if(CURGOD){ CURGOD = null; renderLibrary(); } else if(CURCAT){ CURCAT = null; renderLibrary(); } } else renderLibrary(); };
 $('btnSettings').onclick = openSettings;
 $('btnPrev').onclick = function(){ go(-1); };
 $('btnNext').onclick = function(){ go(1); };
